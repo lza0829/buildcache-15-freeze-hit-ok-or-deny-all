@@ -24,6 +24,8 @@ def seed_if_empty() -> None:
                 (3, 2, "边缘包", "pkg/edge"),
             ],
         )
+        # 坏纹处置听法不在种子里显式落值，由 policy.bad_blob_policy 列默认「隔离」兜底，
+        # 权威只在策钉页新加的听法上拨。
         conn.execute(
             "INSERT INTO policy(id, max_entries, ttl_min, auto_invalidate, freeze) VALUES (1, 8, 60, '是', '否')"
         )

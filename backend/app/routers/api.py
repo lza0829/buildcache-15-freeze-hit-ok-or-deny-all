@@ -1,4 +1,5 @@
 from __future__ import annotations
+from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from app.services import build as S
@@ -29,6 +30,7 @@ class PolicyIn(BaseModel):
     TTL分钟: int | None = None
     自动作废: str | None = None
     冻结: str | None = None
+    坏纹处置: Literal["隔离", "硬删"] | None = None
 
 
 class HalfStartIn(BaseModel):
@@ -49,6 +51,13 @@ class VerifyIn(BaseModel):
 class FpIn(BaseModel):
     工程ID: int = 1
     指纹: str
+
+
+class BadBlobIn(BaseModel):
+    工程ID: int = 1
+    键摘要: str
+    指纹: str = ""
+    缘由: str = "校验失败"
 
 
 @router.get("/总览")
@@ -82,13 +91,23 @@ def jobs(工程ID: int = 1):
 
 
 @router.get("/缓存格")
-def cache(工程ID: int = 1):
-    return {"列表": S.list_cache(工程ID)}
+def cache(工程ID: int = 1, 键摘要: str | None = None, 态: str | None = None):
+    return {"列表": S.list_cache(工程ID, 键摘要, 态)}
 
 
 @router.get("/产物纹")
-def arts(工程ID: int = 1):
-    return {"列表": S.list_artifacts(工程ID)}
+def arts(工程ID: int = 1, 键摘要: str | None = None, 指纹: str | None = None, 仅坏纹: bool = False):
+    return {"列表": S.list_artifacts(工程ID, 键摘要, 指纹, 仅坏纹)}
+
+
+@router.get("/坏纹簿")
+def bad_blobs(工程ID: int = 1, 键摘要: str | None = None):
+    return {"列表": S.list_bad_blobs(工程ID, 键摘要)}
+
+
+@router.post("/坏纹处置")
+def bad_blob_dispose(body: BadBlobIn):
+    return S.dispose_bad_blob(body.工程ID, body.键摘要, body.指纹, body.缘由)
 
 
 @router.get("/策钉页")
@@ -103,6 +122,7 @@ def policy_set(body: PolicyIn):
         ttl_min=body.TTL分钟,
         auto_invalidate=body.自动作废,
         freeze=body.冻结,
+        bad_blob_policy=body.坏纹处置,
     )  # keys map inside service
 
 

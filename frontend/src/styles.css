@@ -184,6 +184,21 @@ th { color: var(--muted); font-weight: 600; }
   font-size: 14px;
   white-space: pre-wrap;
 }
+.state {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.state-有效 { background: rgba(42, 157, 143, 0.16); color: #1d6f66; }
+.state-检疫 { background: rgba(188, 108, 37, 0.18); color: #9c4a12; }
+.state-已硬删 { background: rgba(155, 44, 44, 0.16); color: #9b2c2c; }
+.state-作废, .state-驱逐 { background: rgba(77, 107, 94, 0.16); color: var(--muted); }
+tr.row-quarantine { background: rgba(188, 108, 37, 0.07); }
+button.danger { background: #9b2c2c; }
+.bad-policy select { min-width: 260px; }
 @media (max-width: 900px) {
   .shell { grid-template-columns: 1fr; }
   .rail { height: auto; position: relative; }

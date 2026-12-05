@@ -106,5 +106,24 @@ def init_schema(conn: sqlite3.Connection) -> None:
           projection TEXT NOT NULL,
           at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS bad_blobs (
+          id INTEGER PRIMARY KEY,
+          project_id INTEGER NOT NULL,
+          key_digest TEXT NOT NULL,
+          fingerprint TEXT NOT NULL,
+          policy TEXT NOT NULL,
+          state TEXT NOT NULL,
+          detail TEXT NOT NULL DEFAULT '',
+          at TEXT NOT NULL
+        );
         """
     )
+    # 旧库迁移：策钉页坏纹处置听法、产物纹态
+    _ensure_column(conn, "policy", "bad_blob_policy", "bad_blob_policy TEXT NOT NULL DEFAULT '隔离'")
+    _ensure_column(conn, "artifacts", "state", "state TEXT NOT NULL DEFAULT '有效'")
+
+
+def _ensure_column(conn: sqlite3.Connection, table: str, column: str, ddl: str) -> None:
+    cols = {r["name"] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+    if column not in cols:
+        conn.execute(f"ALTER TABLE {table} ADD COLUMN {ddl}")

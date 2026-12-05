@@ -17,8 +17,25 @@ export const api = {
   changes: (id = 1) => req("/变更加?工程ID=" + id),
   addChange: (body) => req("/变更加", { method: "POST", body: JSON.stringify(body) }),
   jobs: (id = 1) => req("/编译队?工程ID=" + id),
-  cache: (id = 1) => req("/缓存格?工程ID=" + id),
-  arts: (id = 1) => req("/产物纹?工程ID=" + id),
+  cache: (id = 1, q = {}) => {
+    const p = new URLSearchParams({ 工程ID: id });
+    if (q.键摘要) p.set("键摘要", q.键摘要);
+    if (q.态) p.set("态", q.态);
+    return req("/缓存格?" + p.toString());
+  },
+  arts: (id = 1, q = {}) => {
+    const p = new URLSearchParams({ 工程ID: id });
+    if (q.键摘要) p.set("键摘要", q.键摘要);
+    if (q.指纹) p.set("指纹", q.指纹);
+    if (q.仅坏纹) p.set("仅坏纹", "true");
+    return req("/产物纹?" + p.toString());
+  },
+  badBlobs: (id = 1, key) => {
+    const p = new URLSearchParams({ 工程ID: id });
+    if (key) p.set("键摘要", key);
+    return req("/坏纹簿?" + p.toString());
+  },
+  disposeBad: (body) => req("/坏纹处置", { method: "POST", body: JSON.stringify(body) }),
   policy: () => req("/策钉页"),
   setPolicy: (body) => req("/策钉页", { method: "POST", body: JSON.stringify(body) }),
   hit: (body) => req("/命中判", { method: "POST", body: JSON.stringify(body) }),

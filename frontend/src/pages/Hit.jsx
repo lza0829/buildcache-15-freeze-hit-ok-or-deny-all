@@ -12,7 +12,7 @@ export default function Hit() {
   return (
     <div>
       <h1>命中判</h1>
-      <p className="lead">按键摘要裁决命中复用或未命中落格。</p>
+      <p className="lead">按键摘要裁决命中复用或未命中落格。坏纹簿在册的键返回「坏纹拒裁」：未命中、不加击次、不重生有效行。</p>
       <div className="row">
         <label>键摘要<input value={key} onChange={(e) => setKey(e.target.value)} /></label>
         <label>强制未命中

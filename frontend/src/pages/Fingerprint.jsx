@@ -11,7 +11,7 @@ export default function Fingerprint() {
   return (
     <div>
       <h1>指纹核</h1>
-      <p className="lead">产物指纹与缓存格是否一致。</p>
+      <p className="lead">产物指纹与缓存格是否一致。校验失败的指纹返回「不一致」并带坏纹簿处置态（检疫/已硬删）。</p>
       <div className="row">
         <label>指纹<input value={fp} onChange={(e) => setFp(e.target.value)} /></label>
         <button onClick={go}>核对</button>
